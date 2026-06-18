@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajarshi Mandal | Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- <div class="ambient-bg-canvas">
+        <svg class="ambient-laptop-svg" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="12" rx="2" ry="2"></rect>
+            <line x1="1" y1="20" x2="23" y2="20"></line>
+            <line x1="5" y1="16" x2="19" y2="16"></line>
+        </svg>
+    </div> -->
+    <!-- Toggle Navbar -->
+    <nav class="custom-navbar">
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="#home" class="nav-link-item">Home</a></li>
+                <li><a href="#about" class="nav-link-item">About</a></li>
+                <li><a href="#skills" class="nav-link-item">Skills</a></li>
+                <li><a href="#experience" class="nav-link-item">Companies</a></li>
+                <li><a href="#contact" class="nav-link-item">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Scroll Container -->
+    <div id="scroll-content">
+
+        <!-- Home / Hero Section (The Zoom Animation) -->
+        <!-- Home / Hero Section (Photo First, Name on Scroll Fix) -->
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+
+                <!-- Top piece of your name (Starts hidden/invisible) -->
+                <h1 class="hero-title title-top visual-hidden-reveal">RAJARSHI</h1>
+
+                <!-- Hero Photo (Primary view on landing) -->
+                <div class="photo-wrapper">
+                    <img src="assets/img/DSC_1102.jpg" alt="Rajarshi Mandal" class="zoom-photo">
+                </div>
+
+                <!-- Bottom piece of your name and subtitle (Starts hidden/invisible) -->
+                <h1 class="hero-title title-bottom visual-hidden-reveal">MANDAL</h1>
+                <p class="hero-subtitle visual-hidden-reveal">Senior Software Developer</p>
+
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section container-fluid">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-md-7">
+                        <h2 class="section-title">About Me</h2>
+                        <p class="lead gold-text mb-4">Motivated Front-End &amp; MERN Stack Developer with over 4+ years
+                            of professional experience.</p>
+                        <p class="text-white text-justify">
+                            I specialize in <span class="gold-text">Web Designer</span> principles, <span
+                                class="gold-text">HTML</span>, <span class="gold-text">CSS</span>, and <span
+                                class="gold-text">SCSS</span>, combining core elements of UI refinement with modern
+                            JavaScript ecosystems. Committed to delivering pixel-perfect, high-performance web solutions
+                            using <span class="gold-text">React JS</span>, <span class="gold-text">Next.js</span>, and
+                            <span class="gold-text">Node.js</span>, I bridge the gap between complex backend
+                            architectures and highly intuitive user experiences.
+                        </p>
+                    </div>
+
+                    <div class="col-md-5 d-flex justify-content-center align-items-center dynamic-perspective-box">
+                        <div class="terminal-vault-container">
+                            <div class="terminal-cube-face face-shadow"></div>
+                            <div class="terminal-cube-face face-main">
+                                <div class="terminal-header-bar">
+                                    <span class="dot-red"></span>
+                                    <span class="dot-yellow"></span>
+                                    <span class="dot-green"></span>
+                                    <span class="terminal-title-text">developer.js</span>
+                                </div>
+                                <div class="terminal-code-body">
+                                    <div class="code-line"><span class="keyword">const</span> developer = {</div>
+                                    <div class="code-line indent"><span class="property">name</span>: <span
+                                            class="string">'Rajarshi'</span>,</div>
+                                    <div class="code-line indent"><span class="property">role</span>: <span
+                                            class="string">'Full Stack Engineer'</span>,</div>
+                                    <div class="code-line indent"><span class="property">stack</span>: [<span
+                                            class="string">'MERN'</span>, <span class="string">'Next.js'</span>],</div>
+                                    <div class="code-line indent"><span class="property">metrics</span>: <span
+                                            class="keyword">true</span></div>
+                                    <div class="code-line">};</div>
+                                    <div class="code-line animated-typing-cursor"><span class="keyword">import</span> {
+                                        AI } <span class="keyword">from</span> <span class="string">'pipeline'</span>;
+                                    </div>
+                                    <div class="code-line overflow-stream">&gt; System optimizing layout modules...
+                                    </div>
+                                    <div class="code-line overflow-stream">&gt; Compiling production build clusters...
+                                    </div>
+                                    <div class="code-line overflow-stream">&gt; Network payload latency: 12ms (Pris)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section (3D Shattered Laptop Effect) -->
+        <section id="skills" class="skills-section">
+            <div class="laptop-container">
+                <div class="laptop-3d">
+                    <!-- Upgraded dual-sided screen module -->
+                    <div class="laptop-part screen">
+                        <!-- Front Face: Visible at start -->
+                        <div class="screen-face face-front">
+                            <div class="screen-inner">&lt; MERN STACK &gt;</div>
+                        </div>
+                        <!-- Back Face: Flips into view during scroll transformation -->
+                        <div class="screen-face face-back">
+                            <div class="screen-inner">&lt; WEB DESIGNER &gt;</div>
+                        </div>
+                    </div>
+                    <div class="laptop-part base"></div>
+                </div>
+            </div>
+
+            <div class="skills-list">
+                <div class="skill-card">
+                    <div class="skill-progress-container">
+                        <h3>React.js &amp; Next.js</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" data-progress="60"></div>
+                        </div>
+                        <div class="progress-counter"><span class="counter-number">0</span>%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-progress-container">
+                        <h3>Node.js &amp; Express JS</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" data-progress="45"></div>
+                        </div>
+                        <div class="progress-counter"><span class="counter-number">0</span>%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-progress-container">
+                        <h3>MongoDB</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" data-progress="45"></div>
+                        </div>
+                        <div class="progress-counter"><span class="counter-number">0</span>%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-progress-container">
+                        <h3>JavaScript &amp; TypeScript</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" data-progress="70"></div>
+                        </div>
+                        <div class="progress-counter"><span class="counter-number">0</span>%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-progress-container">
+                        <h3>HTML5 &amp; CSS3 / SCSS</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" data-progress="85"></div>
+                        </div>
+                        <div class="progress-counter"><span class="counter-number">0</span>%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-progress-container">
+                        <h3>Bootstrap 5 &amp; Figma</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" data-progress="90"></div>
+                        </div>
+                        <div class="progress-counter"><span class="counter-number">0</span>%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- START: PORTFOLIO DESIGN VITRINE -->
+        <section id="portfolio" class="portfolio-section">
+            <div class="portfolio-container">
+
+                <header class="section-header">
+                    <h2 class="section-title visual-hidden-reveal">Latest From The Lab</h2>
+                    <p class="section-subtitle visual-hidden-reveal">Bringing pixel-perfect interfaces and complex
+                        architectures to life over my latest development sprints.</p>
+                </header>
+
+                <div class="portfolio-grid">
+
+                    <!-- Card 1: Pipo HRIS -->
+                    <article class="portfolio-card glass-box" data-url="https://pipohris.io/">
+                        <div class="card-glow-layer"></div>
+                        <div class="card-content">
+                            <span class="project-tag">SaaS / Enterprise HRM</span>
+                            <h3 class="project-title">Pipo HRIS</h3>
+                            <p class="project-description">A robust Human Resource Information System scaling workforce
+                                logistics, comprehensive payroll tracking engines, and automated leaves management
+                                pipelines seamlessly.</p>
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Bootstrap</span>
+                                <span>Jquery</span>
+                            </div>
+                            <a href="https://pipohris.io/" target="_blank" rel="noopener noreferrer"
+                                class="project-link-btn">
+                                Explore Platform
+                                <svg viewBox="0 0 24 24" class="arrow-icon">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: POP IQ QUIZ -->
+                    <article class="portfolio-card glass-box" data-url="https://popiq.co/">
+                        <div class="card-glow-layer"></div>
+                        <div class="card-content">
+                            <span class="project-tag">Web Application / Interactivity</span>
+                            <h3 class="project-title">POP IQ QUIZ</h3>
+                            <p class="project-description">An immersive, highly interactive quiz engine engineered with
+                                dynamic UI rendering, rapid state-management hooks, and custom scoring logic routines
+                                for high-traffic retention.</p>
+                            <div class="project-tech-stack">
+                                <span>React.js</span>
+                                <span>WebSockets</span>
+                            </div>
+                            <a href="https://popiq.co/" target="_blank" rel="noopener noreferrer"
+                                class="project-link-btn">
+                                Launch Application
+                                <svg viewBox="0 0 24 24" class="arrow-icon">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Digitex Technologies -->
+                    <article class="portfolio-card glass-box" data-url="https://www.digitextechnologies.com/">
+                        <div class="card-glow-layer"></div>
+                        <div class="card-content">
+                            <span class="project-tag">Corporate Infrastructure</span>
+                            <h3 class="project-title">Digitex Technologies</h3>
+                            <p class="project-description">A top-tier technology agency showcase built upon highly
+                                performant, semantic architecture, fine-tuned conversion paths, and flawless performance
+                                scoring metrics.</p>
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Bootstrap</span>
+                                <span>Jquery</span>
+                                <span>React JS</span>
+                            </div>
+                            <a href="https://www.digitextechnologies.com/" target="_blank" rel="noopener noreferrer"
+                                class="project-link-btn">
+                                View Live Site
+                                <svg viewBox="0 0 24 24" class="arrow-icon">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- END: PORTFOLIO DESIGN VITRINE -->
+        <section id="certifications" class="certifications-section">
+            <div class="certifications-container">
+
+                <header class="section-header">
+                    <h2 class="section-title visual-hidden-reveal">Specialized Training</h2>
+                    <p class="section-subtitle visual-hidden-reveal">Formal frameworks and technical specializations
+                        completed to master the web ecosystem.</p>
+                </header>
+
+                <div class="certifications-grid">
+
+                    <article class="cert-card glass-box">
+                        <div class="cert-glow-layer"></div>
+                        <div class="cert-header">
+                            <span class="cert-duration">2019 — 2021</span>
+                            <h3 class="cert-title">Web Design & Interface Engineering</h3>
+                            <p class="cert-institution">Paramahansa Technology</p>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-description">In-depth specialization focusing on core semantic markup, layout
+                                architectures, dynamic browser scripting, and high-fidelity prototype design systems.
+                            </p>
+                            <div class="cert-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Figma</span>
+                                <span>UI Refinement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="cert-card glass-box ongoing-track">
+                        <div class="cert-glow-layer"></div>
+                        <div class="cert-header">
+                            <span class="cert-duration live-pulse">2025 — Present</span>
+                            <h3 class="cert-title">Advanced MERN Stack Development</h3>
+                            <p class="cert-institution">Webskitters Academy</p>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-description">Rigorous professional path specializing in enterprise full-stack
+                                development, continuous deployment pipelines, RESTful API routing, and complex database
+                                architectures.</p>
+                            <div class="cert-tags">
+                                <span>MongoDB</span>
+                                <span>Express.js</span>
+                                <span>React.js</span>
+                                <span>Node.js</span>
+                                <span>Next.js</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- Companies Section -->
+        <section id="experience" class="company-section container py-5">
+            <h2 class="section-title text-center mb-5">Companies I Worked For</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="company-card p-4 h-100">
+                        <span class="gold-text">Mar 2025 - Jun 2025</span>
+                        <h3 class="mt-2">Shyam Future Tech</h3>
+                        <h5 class="text-white fs-6">Sr. Software Developer</h5>
+                        <p class="text-white mt-3">Designed web layouts and implemented dynamic application features
+                            utilizing React JS, SCSS, Next.js, and Node.js across service and product lifecycles.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="company-card p-4 h-100">
+                        <span class="gold-text">Jul 2024 - Nov 2024</span>
+                        <h3 class="mt-2">Tech Exactly Pvt. Ltd.</h3>
+                        <h5 class="text-white fs-6">Software Engineer</h5>
+                        <p class="text-white mt-3">Converted high-fidelity Figma mockups directly into functional JSX
+                            environments via React.js, Angular Material, and Material UI frameworks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="company-card p-4 h-100">
+                        <span class="gold-text">Jul 2023 - May 2024</span>
+                        <h3 class="mt-2">Digital Aptech Pvt. Ltd.</h3>
+                        <h5 class="text-white fs-6">Front End Developer</h5>
+                        <p class="text-white mt-3">Engineered clean UI solutions using Bootstrap, jQuery, and vanilla
+                            JS. Spearheaded front-end layouts and collaborated heavily with core service frameworks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 offset-lg-0">
+                    <div class="company-card p-4 h-100">
+                        <span class="gold-text">Aug 2022 - Mar 2023</span>
+                        <h3 class="mt-2">Arobit Business Solution</h3>
+                        <h5 class="text-white fs-6">Web Designer</h5>
+                        <p class="text-white mt-3">Built operational wireframes and responsive prototypes utilizing
+                            structural HTML, CSS, jQuery, and Bootstrap 5 architectures.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="company-card p-4 h-100">
+                        <span class="gold-text">Feb 2022 - Aug 2022</span>
+                        <h3 class="mt-2">Wordsys Information Tech</h3>
+                        <h5 class="text-white fs-6">Jr. Web Designer</h5>
+                        <p class="text-white mt-3">Generated interactive visual mockups using Figma, converting them
+                            cleanly to lightweight, precompiled semantic structures via SCSS.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="section-title d-inline-block mb-4">Let's Collaborate</h2>
+                    <p class="text-white mb-4 fs-5">Based out of Kolkata, India. Open to high-impact software
+                        engineering roles worldwide.</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="mailto:rajarshimandal400@gmail.com"
+                            class="btn btn-gold px-4 py-2">rajarshimandal400@gmail.com</a>
+                        <a href="https://github.com/rajarshi-web" target="_blank"
+                            class="btn btn-outline-light px-4 py-2">GitHub Profile</a>
+                        <a href="tel:+917980088958" class="btn btn-gold px-4 py-2">Call: +91 79800 88958</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="fisheye-marquee-wrapper">
+            <div class="lens-distortion-layer">
+
+                <div class="marquee-track track-to-left">
+                    <div class="marquee-content-block">
+                        <span>&copy; 2026 Copyright by Rajarshi Mandal. All Rights Reserved. &nbsp;&bull;&nbsp;</span>
+                        <span>&copy; 2026 Copyright by Rajarshi Mandal. All Rights Reserved. &nbsp;&bull;&nbsp;</span>
+                        <span>&copy; 2026 Copyright by Rajarshi Mandal. All Rights Reserved. &nbsp;&bull;&nbsp;</span>
+                        <span>&copy; 2026 Copyright by Rajarshi Mandal. All Rights Reserved. &nbsp;&bull;&nbsp;</span>
+                    </div>
+                </div>
+
+                <div class="marquee-track track-to-right">
+                    <div class="marquee-content-block">
+                        <span class="warning-text">Don't use this Design or Website without permission.
+                            &nbsp;&bull;&nbsp;</span>
+                        <span class="warning-text">Don't use this Design or Website without permission.
+                            &nbsp;&bull;&nbsp;</span>
+                        <span class="warning-text">Don't use this Design or Website without permission.
+                            &nbsp;&bull;&nbsp;</span>
+                        <span class="warning-text">Don't use this Design or Website without permission.
+                            &nbsp;&bull;&nbsp;</span>
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+
+    <!-- GSAP Core & ScrollTrigger Script Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

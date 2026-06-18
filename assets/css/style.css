@@ -1,0 +1,1093 @@
+/* ==========================================================================
+   1. CORE DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    --bg-dark: #0A0A0A;
+    --bg-card: #121214;
+    --text-white: #F5F5F7;
+    --text-grey: #9E9E9E;
+    --gold: #D4AF37;
+    --gold-glow: rgba(212, 175, 55, 0.15);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* ==========================================================================
+   AMBIENT BACKGROUND SCROLL-SPIN LAPTOP CANVAS
+   ========================================================================== */
+.ambient-bg-canvas {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65vw;
+    height: 65vw;
+    max-width: 800px;
+    max-height: 800px;
+    z-index: 1; /* Sits behind text typography layers but stays above pure black background */
+    opacity: 0.4; /* Enforces strict low-opacity condition */
+    pointer-events: none; /* Allows natural text interaction and scrolling over it */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ambient-laptop-svg {
+    width: 100%;
+    height: 100%;
+    will-change: transform; /* Performance optimization for GPU-accelerated rotation rendering */
+}
+
+/* ==========================================================================
+   2. TOGGLE NAVIGATION BAR (FIXED CROSS REVEAL LAYER)
+   ========================================================================== */
+.custom-navbar {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    z-index: 2000; /* Extra high priority layer ensures it stays above the side panel */
+}
+
+.nav-toggle {
+    width: 55px;
+    height: 55px;
+    background: #16161A; /* Solid background prevents background blending leaks */
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative; /* Essential for exact absolute mapping of internal lines */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    z-index:8888;
+}
+
+.nav-toggle:hover {
+    box-shadow: 0 0 15px var(--gold-glow);
+    background: #1C1C22;
+}
+
+/* Internal lines structural baseline */
+.nav-toggle span {
+    display: block;
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Standard balanced Hamburger spacing layout */
+.nav-toggle span:nth-child(1) { transform: translateY(-8px); }
+.nav-toggle span:nth-child(2) { transform: translateY(0); opacity: 1; }
+.nav-toggle span:nth-child(3) { transform: translateY(8px); }
+
+/* --- ACTIVE TRANSFORMATION STATE: Perfect Symmetrical Cross (X) --- */
+.nav-toggle.active {
+    border-color: #FFFFFF; /* High contrast border frame shift */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.nav-toggle.active span {
+    background: #FFFFFF; /* Shifts lines to crisp white for maximum visibility */
+}
+
+.nav-toggle.active span:nth-child(1) {
+    transform: translateY(0) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0); /* Clean micro-animation collapse */
+}
+
+.nav-toggle.active span:nth-child(3) {
+    transform: translateY(0) rotate(-45deg);
+}
+
+/* Side Menu Overlay Panel Drawer */
+.nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100vh;
+    background: rgba(14, 14, 16, 0.98);
+    border-left: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 120px 40px;
+    z-index: 1500; /* Behind navbar toggle container */
+    transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-menu.open { 
+    right: 0; 
+}
+
+.nav-menu ul { 
+    list-style: none; 
+    padding: 0; 
+}
+
+.nav-menu ul li { 
+    margin: 30px 0; 
+}
+
+.nav-menu ul li a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 400;
+    transition: color 0.3s, padding-left 0.3s;
+}
+
+.nav-menu ul li a:hover { 
+    color: var(--gold); 
+    padding-left: 10px;
+}
+
+/* ==========================================================================
+   3. HERO INTRO LAYOUT (PHOTO FIRST CONFIGURATION)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg-dark);
+}
+
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 5; /* Forces presentation text over ambient backings */
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    margin: 0;
+    color: #FFFFFF;
+    text-align: center;
+    line-height: 1.1;
+    z-index: 5;
+}
+
+/* Conceals the typography elements until the JS scroll trigger starts */
+.visual-hidden-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-align: center;
+    z-index: 5;
+    margin-top: 5px;
+}
+
+.photo-wrapper {
+    width: 320px;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    transform-origin: center center;
+    z-index: 2;
+    background-color: var(--bg-dark);
+}
+
+.zoom-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   4. SECTIONS (ABOUT, EXPERIENCE, CONTACT)
+   ========================================================================== */
+.about-section {
+    position: relative;
+    min-height: 100vh;
+    background-color: #0F0F11;
+    display: flex;
+    align-items: center;
+    padding: 100px 0;
+    z-index: 5;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+}
+
+.company-section {
+    position: relative;
+    padding: 120px 0;
+    z-index: 5;
+}
+
+.company-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.company-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 15px 35px var(--gold-glow);
+}
+
+.gold-text { color: var(--gold); }
+
+.btn-gold {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 4px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--gold);
+}
+
+/* ==========================================================================
+   5. 3D LAPTOP SKILLS SCROLL ENGINE (DUAL-SIDED CONTAINER SPECIFICS)
+   ========================================================================== */
+.skills-section {
+    position: relative;
+    height: 600vh; /* Set to 600vh to fit all 6 cards properly across scrolling timeline triggers */
+    background: var(--bg-dark);
+    z-index: 5;
+}
+
+.laptop-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px;
+    overflow: hidden;
+}
+
+.laptop-3d {
+    position: relative;
+    width: 500px;
+    height: 320px;
+    transform-style: preserve-3d;
+    transform: rotateX(15deg) rotateY(-10deg);
+}
+
+.laptop-part {
+    position: absolute;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.screen {
+    height: 100%;
+    background: #16161A;
+    border: 6px solid #28282E;
+    transform-origin: bottom center;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    transform-style: preserve-3d; /* Required to link backface cards properly */
+}
+
+/* Dual-face core elements */
+.screen-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.face-front {
+    transform: translateZ(1px);
+    background: #16161A;
+}
+
+.face-back {
+    transform: rotateY(180deg) rotateZ(180deg) translateZ(1px);
+    background: #111115;
+}
+
+.face-back .screen-inner {
+    color: #FFFFFF;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.screen-inner {
+    color: var(--gold);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.base {
+    height: 16px;
+    background: #232329;
+    bottom: -16px;
+    transform: rotateX(75deg);
+    transform-origin: top center;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.7);
+}
+
+.skills-list {
+    position: relative;
+    margin-top: -100vh;
+    z-index: 10;
+}
+
+.skill-card {
+    height: 100vh; /* Fixed tracking to match scrolling full screen focus transitions */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.skill-progress-container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.skill-card h3 {
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FFFFFF 30%, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Horizontal Track System */
+.progress-bar-wrapper {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Filled Progress Track Element */
+.progress-bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%; /* Driven dynamically by data attributes in app.js */
+    background: linear-gradient(90deg, #9E9E9E, var(--gold));
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Text percentage counter string */
+.progress-counter {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--gold);
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+/* ==========================================================================
+   6. TRAINING & CERTIFICATIONS STYLES
+   ========================================================================== */
+.certifications-section {
+    padding: 100px 24px;
+    background-color: #0F0F11;
+    position: relative;
+}
+
+.certifications-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+}
+
+/* Distinct Glass Box Architecture */
+.cert-card {
+    position: relative;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    padding: 40px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+}
+
+.cert-card:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-6px);
+}
+
+/* Dynamic Inner Accent Lighting */
+.cert-glow-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.cert-card:hover .cert-glow-layer {
+    opacity: 1;
+}
+
+/* Advanced Typography Hierarchy Mappings */
+.cert-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #8A8A93;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+/* Distinct indicator for ongoing training tracker */
+.live-pulse::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e; /* Vibrant green indicator */
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: pulse-ring 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse-ring {
+    to {
+        box-shadow: 0 0 0 8px transparent;
+    }
+}
+
+.cert-title {
+    font-size: 1.4rem;
+    color: #FFFFFF;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.cert-institution {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #3b82f6; /* Electric link blue identity tag */
+    margin-bottom: 20px;
+}
+
+.cert-description {
+    font-size: 0.95rem;
+    color: #A1A1AA;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Technical Competency Matrix Capsules */
+.cert-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cert-tags span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #E4E4E7;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.3s ease;
+}
+
+.cert-card:hover .cert-tags span {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+/* ==========================================================================
+   8. 3D INTERACTIVE CODING TERMINAL ANIMATION
+   ========================================================================== */
+.dynamic-perspective-box {
+    perspective: 1000px;
+    padding: 40px 0;
+}
+
+.terminal-vault-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 280px;
+    transform-style: preserve-3d;
+    transform: rotateX(20deg) rotateY(-25deg) rotateZ(3deg);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Float micro-hover effect targeting the active viewport layout */
+.dynamic-perspective-box:hover .terminal-vault-container {
+    transform: rotateX(14deg) rotateY(-15deg) rotateZ(0deg) translateY(-8px);
+}
+
+.terminal-cube-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* Floating Ambient Neon Glow Shadow Layer Drop */
+.face-shadow {
+    background: transparent;
+    transform: translateZ(-30px);
+    box-shadow: 0 30px 50px rgba(212, 175, 55, 0.12), 
+                0 0 40px rgba(0, 0, 0, 0.8);
+    filter: blur(10px);
+}
+
+/* Primary Code Editor Box Panel */
+.face-main {
+    background: #0E0E11;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    transform: translateZ(0px);
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02);
+}
+
+/* Mac-Style Header Header Settings */
+.terminal-header-bar {
+    background: #16161A;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.terminal-header-bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-red { background: #FF5F56; }
+.dot-yellow { background: #FFBD2E; }
+.dot-green { background: #27C93F; }
+
+.terminal-title-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: var(--text-grey);
+    margin-left: auto;
+    letter-spacing: 1px;
+}
+
+/* Dynamic Syntax-Highlighted Code Frame Layout */
+.terminal-code-body {
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #A9B2C3;
+    overflow: hidden;
+}
+
+.code-line {
+    white-space: nowrap;
+    opacity: 0.9;
+}
+
+.code-line.indent {
+    padding-left: 20px;
+}
+
+/* Syntactical Variable Tokens Mapping Colors */
+.keyword { color: #E06C75; }  /* Deep coral red */
+.property { color: var(--gold); } /* Golden branding accent token */
+.string { color: #98C379; }    /* Natural clean forest green syntax */
+
+/* Animated Auto-Typing Simulation System Overlay Cursor */
+.animated-typing-cursor::after {
+    content: '|';
+    color: var(--gold);
+    animation: terminalBlis 0.8s step-end infinite;
+}
+
+/* Continuous Moving Automation Text Stream Log Triggers */
+.overflow-stream {
+    color: rgba(158, 158, 158, 0.45);
+    font-size: 0.75rem;
+    margin-top: 4px;
+    animation: logStreamSlide 8s linear infinite;
+}
+
+/* Micro Interlocking Global Keyframe Engines */
+@keyframes terminalBlis {
+    from, to { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+@keyframes logStreamSlide {
+    0% { transform: translateY(10px); opacity: 0; }
+    5%, 90% { opacity: 0.6; }
+    100% { transform: translateY(-15px); opacity: 0; }
+}
+
+/* ==========================================================================
+   9. 3D CYLINDRICAL ARCH FISH-EYE MARQUEE
+   ========================================================================== */
+.fisheye-marquee-wrapper {
+    width: 100%;
+    background: #0B0B0D;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 35px 0;
+    overflow: hidden;
+    position: relative;
+    /* Deep 3D environment perspective camera */
+    perspective: 500px;
+    perspective-origin: 50% 50%;
+    z-index: 100;
+    
+    /* LENS MASK: This creates an optical fade toward the screen borders,
+       enhancing the visual illusion of text bending out of sight.
+    */
+    -webkit-mask-image: linear-gradient(to right, 
+        rgba(0,0,0,0) 0%, 
+        rgba(0,0,0,1) 25%, 
+        rgba(0,0,0,1) 75%, 
+        rgba(0,0,0,0) 100%
+    );
+    mask-image: linear-gradient(to right, 
+        rgba(0,0,0,0) 0%, 
+        rgba(0,0,0,1) 25%, 
+        rgba(0,0,0,1) 75%, 
+        rgba(0,0,0,0) 100%
+    );
+}
+
+.lens-distortion-layer {
+    width: 100%;
+    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    pointer-events: none;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Track 1: Running Right to Left (Copyright Notice) */
+.track-to-left {
+    animation: archLeft 26s linear infinite;
+}
+
+/* Track 2: Running Left to Right (Warning Content) */
+.track-to-right {
+    animation: archRight 26s linear infinite;
+}
+
+/* Allows users to freeze the flow on hover */
+.fisheye-marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-content-block {
+    display: flex;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.marquee-content-block span {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--text-white);
+    padding-right: 60px;
+    display: inline-block;
+    
+    /* Reflective texture shine map */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    backface-visibility: hidden;
+}
+
+/* Specialized Gold Branding syntax coming from the left */
+.marquee-content-block .warning-text {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, #FFFFFF, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 12px var(--gold-glow);
+}
+
+/* ==========================================================================
+   DYNAMIC 3D PARALLAX ARCH TIMELINES (SWELLS AT CENTER, SHRINKS AT EDGES)
+   ========================================================================== */
+@keyframes archLeft {
+    0% {
+        transform: translate3d(0, 0, -60px) rotateY(12deg);
+    }
+    50% {
+        /* Peak projection at the center axis point */
+        transform: translate3d(-12.5%, 0, 45px) rotateY(0deg) scale(1.15);
+    }
+    100% {
+        transform: translate3d(-25%, 0, -60px) rotateY(-12deg);
+    }
+}
+
+@keyframes archRight {
+    0% {
+        transform: translate3d(-25%, 0, -60px) rotateY(-12deg);
+    }
+    50% {
+        /* Peak projection at the center axis point */
+        transform: translate3d(-12.5%, 0, 45px) rotateY(0deg) scale(1.15);
+    }
+    100% {
+        transform: translate3d(0, 0, -60px) rotateY(12deg);
+    }
+}
+
+/* ==========================================================================
+   6. EXPLICIT RESPONSIVE MEDIA QUERIES BREAKPOINTS
+   ========================================================================== */
+/* ==========================================================================
+   5. PORTFOLIO SHOWCASE & HIGH-FIDELITY GLASS EFFECT STYLES
+   ========================================================================== */
+.portfolio-section {
+    padding: 120px 24px;
+    background-color: #0F0F11;
+    position: relative;
+    overflow: hidden;
+    perspective: 1500px; /* Essential setup context for 3D mouse parallax tilts */
+}
+
+.portfolio-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    margin-bottom: 64px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #8A8A93;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Three-Column Fluid Grid Layout Structure */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+/* Glassmorphism Compound Parameters Setup Box */
+.portfolio-card {
+    position: relative;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    padding: 40px;
+    cursor: pointer;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: border-color 0.4s ease, background 0.4s ease;
+}
+
+/* Dynamic Radial Mouse Light Spotlight Tracker */
+.card-glow-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 220px at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255,255,255,0.06), transparent 80%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.portfolio-card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.portfolio-card:hover .card-glow-layer {
+    opacity: 1;
+}
+
+/* Typography Hierarchy mappings within inside elements */
+.card-content {
+    transform: translateZ(30px); /* Pushes inner layers outward to compound depth illusion */
+}
+
+.project-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #3b82f6; /* Modern deep electric blue tint */
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.project-title {
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.project-description {
+    font-size: 0.95rem;
+    color: #A1A1AA;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Clean Tech Array Capsule Row Blueprint */
+.project-tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.project-tech-stack span {
+    font-size: 0.8rem;
+    color: #E4E4E7;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Call to Action Outbound Hyperlink Vector Arrow Layouts */
+.project-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.arrow-icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.portfolio-card:hover .arrow-icon {
+    transform: translateX(6px);
+}
+/* --- 1360px Viewports --- */
+@media (max-width: 1360px) {
+    .hero-title { font-size: 4rem; }
+    .skill-card h3 { font-size: 3.5rem; }
+}
+
+/* --- 1024px Viewports --- */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 3.5rem; }
+    .photo-wrapper { width: 290px; height: 390px; }
+    .laptop-3d { width: 420px; height: 270px; }
+    .skill-card h3 { font-size: 3.2rem; }
+    .ambient-bg-canvas { width: 75vw; height: 75vw; }
+}
+
+/* --- 991px Viewports --- */
+@media (max-width: 991px) {
+    .custom-navbar { top: 20px; right: 25px; }
+    .hero-title { font-size: 3.2rem; }
+    .hero-subtitle { font-size: 1rem; letter-spacing: 4px; }
+    .photo-wrapper { width: 260px; height: 360px; }
+    .section-title { font-size: 2.4rem; }
+    .skill-card h3 { font-size: 2.8rem; }
+}
+
+/* --- 768px Viewports --- */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.8rem; letter-spacing: 4px; }
+    .hero-subtitle { font-size: 0.9rem; }
+    .photo-wrapper { width: 230px; height: 310px; }
+    .nav-menu { width: 100%; right: -100%; padding: 100px 30px; }
+    .laptop-3d { width: 340px; height: 220px; }
+    .screen-inner { font-size: 1.2rem; }
+    .skill-card h3 { font-size: 2.3rem; }
+    .ambient-bg-canvas { width: 85vw; height: 85vw; }
+
+    /* Flatten out the marquee arch distortion vectors on mobile screens */
+    .fisheye-marquee-wrapper {
+        padding: 22px 0;
+        perspective: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .lens-distortion-layer {
+        gap: 12px;
+    }
+    .track-to-left { animation: walkLeft mobileLinear 20s linear infinite; }
+    .track-to-right { animation: walkRight mobileLinear 20s linear infinite; }
+    
+    @keyframes walkLeft {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-25%, 0, 0); }
+    }
+    @keyframes walkRight {
+        0% { transform: translate3d(-25%, 0, 0); }
+        100% { transform: translate3d(0, 0, 0); }
+    }
+    .marquee-content-block span {
+        font-size: 0.85rem;
+        padding-right: 40px;
+    }
+    .marquee-content-block .warning-text {
+        font-size: 0.78rem;
+    }
+}
+
+/* --- Mobile Device Touch Adjustments & Terminal Resets --- */
+@media (max-width: 767px) {
+    .terminal-vault-container {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        margin-top: 40px;
+    }
+    .dynamic-perspective-box:hover .terminal-vault-container {
+        transform: translateY(-5px);
+    }
+    .face-shadow {
+        transform: none;
+    }
+}
+
+/* --- 575px Viewports --- */
+@media (max-width: 575px) {
+    .hero-title { font-size: 2.4rem; }
+    .photo-wrapper { width: 200px; height: 270px; }
+    .section-title { font-size: 2rem; }
+    .laptop-3d { width: 280px; height: 180px; }
+    .base { height: 12px; bottom: -12px; }
+    .skill-card h3 { font-size: 1.9rem; }
+    .progress-counter { font-size: 1.4rem; }
+}
+
+/* --- 480px Viewports --- */
+@media (max-width: 480px) {
+    .custom-navbar { top: 15px; right: 15px; }
+    .nav-toggle { width: 48px; height: 48px; }
+    .hero-title { font-size: 2rem; }
+    .hero-subtitle { font-size: 0.8rem; letter-spacing: 3px; }
+    .photo-wrapper { width: 180px; height: 240px; }
+    .laptop-3d { width: 240px; height: 150px; }
+    .screen-inner { font-size: 1rem; }
+    .skill-card h3 { font-size: 1.6rem; }
+    .company-card { padding: 1.5rem; }
+}
+
+/* --- 320px Viewports --- */
+@media (max-width: 320px) {
+    .hero-title { font-size: 1.6rem; letter-spacing: 3px; }
+    .hero-subtitle { font-size: 0.75rem; letter-spacing: 2px; }
+    .photo-wrapper { width: 150px; height: 200px; }
+    .section-title { font-size: 1.7rem; }
+    .laptop-3d { width: 190px; height: 120px; }
+    .screen-inner { font-size: 0.85rem; }
+    .skill-card h3 { font-size: 1.3rem; }
+}
